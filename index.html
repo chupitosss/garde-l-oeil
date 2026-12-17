@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Détourne le regard de ton écran, et il te rappelle à l'ordre." />
+    <title>Garde l'œil</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 16Q16 2 30 16Q16 30 2 16Z' fill='%23fff' stroke='%23181b20' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%23d3122a'/></svg>" />
+  </head>
+  <body>
+    <main id="home" class="home">
+      <h1>Garde l'œil</h1>
+      <p class="lead">Quitte ton écran des yeux plus de 5 secondes, et il te rappelle à l'ordre.</p>
+      <button id="start" class="primary">Activer la caméra</button>
+      <p id="home-error" class="error" role="alert" hidden></p>
+      <p class="note">
+        L'image est analysée sur ton appareil. Elle n'est ni enregistrée ni envoyée. L'alerte sonore
+        est stridente : baisse le son si tu portes un casque.
+      </p>
+    </main>
+
+    <main id="live" class="live" hidden>
+      <section class="stage">
+        <video id="video" muted playsinline></video>
+        <canvas id="canvas"></canvas>
+        <p id="banner" class="banner" role="status" hidden>Aucun visage détecté</p>
+      </section>
+      <aside class="panel">
+        <div class="status">
+          <p id="status-title" class="status-title" aria-live="polite"></p>
+          <p id="status-detail" class="status-detail"></p>
+        </div>
+        <div class="gauge"><div id="gauge"></div></div>
+        <div class="actions">
+          <button id="calibrate" class="primary">Calibrer mon regard</button>
+          <button id="stop">Arrêter</button>
+        </div>
+        <p id="notice" class="note" role="status"></p>
+        <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" /></label>
+        <label>
+          Tolérance autour de l'écran
+          <input id="tolerance" type="range" min="2" max="20" step="1" />
+        </label>
+        <p id="perf" class="note perf"></p>
+      </aside>
+    </main>
+
+    <div id="calibration" class="calibration" hidden>
+      <p id="calibration-text"></p>
+      <div id="dot" class="dot"></div>
+    </div>
+
+    <div id="filter" class="filter"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
